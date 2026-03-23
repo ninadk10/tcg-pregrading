@@ -44,6 +44,6 @@ USER appuser
 
 # Health check — customise for your application
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD python -c "import project_name; print('ok')" || exit 1
+    CMD python -c "import tcg_pregrading; print('ok')" || exit 1
 
-CMD ["python", "-m", "project_name"]
+CMD ["python", "-m", "tcg_pregrading"]

@@ -2,7 +2,7 @@
 
 import pytest
 
-from project_name.config import Settings
+from tcg_pregrading.config import Settings
 
 
 def test_default_settings():

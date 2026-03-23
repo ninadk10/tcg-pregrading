@@ -4,8 +4,8 @@ Thanks for contributing! Here's what you need to know.
 
 ## Setup
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-cd YOUR_REPO
+git clone https://github.com/ninadk10/tcg-pregrading.git
+cd tcg-pregrading
 make install
 ```
 

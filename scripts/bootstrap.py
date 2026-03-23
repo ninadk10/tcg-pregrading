@@ -31,23 +31,23 @@ def replace_in_file(path: Path, replacements: dict[str, str]) -> None:
 def main() -> None:
     print("\n🚀  Python Project Blueprint — Bootstrap\n")
 
-    project_name = prompt("Project name (snake_case)", "my_project")
-    project_title = prompt("Project title (human readable)", project_name.replace("_", " ").title())
+    tcg_pregrading = prompt("Project name (snake_case)", "my_project")
+    project_title = prompt("Project title (human readable)", tcg_pregrading.replace("_", " ").title())
     description = prompt("Short description", "A Python project.")
-    author = prompt("Your name", "Your Name")
-    email = prompt("Your email", "you@example.com")
-    github_username = prompt("GitHub username", "YOUR_USERNAME")
-    repo_name = prompt("GitHub repo name", project_name.replace("_", "-"))
+    author = prompt("Your name", "NK")
+    email = prompt("Your email", "ninadk1012@gmail.com")
+    github_username = prompt("GitHub username", "ninadk10")
+    repo_name = prompt("GitHub repo name", tcg_pregrading.replace("_", "-"))
 
     replacements = {
-        "project_name": project_name,
-        "project-name": project_name.replace("_", "-"),
-        "Project Name": project_title,
-        "Short description of your project": description,
-        "Your Name": author,
-        "you@example.com": email,
-        "YOUR_USERNAME": github_username,
-        "YOUR_REPO": repo_name,
+        "tcg_pregrading": tcg_pregrading,
+        "tcg-pregrading": tcg_pregrading.replace("_", "-"),
+        "TCG Pregrading": project_title,
+        "A project to help pregrade trading cards.": description,
+        "NK": author,
+        "ninadk1012@gmail.com": email,
+        "ninadk10": github_username,
+        "tcg-pregrading": repo_name,
     }
 
     root = Path(__file__).parent.parent
@@ -55,11 +55,11 @@ def main() -> None:
 
     print("\n📝  Renaming files and updating content...")
 
-    old_src = root / "src" / "project_name"
-    new_src = root / "src" / project_name
-    if old_src.exists() and project_name != "project_name":
+    old_src = root / "src" / "tcg_pregrading"
+    new_src = root / "src" / tcg_pregrading
+    if old_src.exists() and tcg_pregrading != "tcg_pregrading":
         shutil.move(str(old_src), str(new_src))
-        print(f"   Renamed src/project_name/ → src/{project_name}/")
+        print(f"   Renamed src/tcg_pregrading/ → src/{tcg_pregrading}/")
 
     for path in root.rglob("*"):
         if any(part in skip_dirs for part in path.parts):

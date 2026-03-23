@@ -2,7 +2,7 @@
 
 import pytest
 
-from project_name.config import Settings
+from tcg_pregrading.config import Settings
 
 
 @pytest.fixture(scope="session")
@@ -18,7 +18,7 @@ def test_settings() -> Settings:
 @pytest.fixture(autouse=True)
 def reset_settings_cache() -> None:
     """Clear the settings LRU cache between tests to avoid state leakage."""
-    from project_name.config import get_settings
+    from tcg_pregrading.config import get_settings
     get_settings.cache_clear()
     yield
     get_settings.cache_clear()

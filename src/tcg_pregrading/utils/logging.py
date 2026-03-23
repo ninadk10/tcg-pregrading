@@ -3,14 +3,14 @@
 import logging
 import sys
 
-from project_name.config import get_settings
+from tcg_pregrading.config import get_settings
 
 
 def get_logger(name: str) -> logging.Logger:
     """Return a configured logger for the given module name.
 
     Usage:
-        from project_name.utils.logging import get_logger
+        from tcg_pregrading.utils.logging import get_logger
         logger = get_logger(__name__)
         logger.info("Hello!")
     """

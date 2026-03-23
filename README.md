@@ -1,10 +1,10 @@
-# 🚀 Project Name
+# 🚀 TCG Pregrading
 
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![CI](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/ninadk10/tcg-pregrading/actions/workflows/ci.yml/badge.svg)](https://github.com/ninadk10/tcg-pregrading/actions/workflows/ci.yml)
 [![Code style: ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![codecov](https://codecov.io/gh/YOUR_USERNAME/YOUR_REPO/branch/main/graph/badge.svg)](https://codecov.io/gh/YOUR_USERNAME/YOUR_REPO)
+[![codecov](https://codecov.io/gh/ninadk10/tcg-pregrading/branch/main/graph/badge.svg)](https://codecov.io/gh/ninadk10/tcg-pregrading)
 
 > **One-line description of what this project does.**
 
@@ -42,7 +42,7 @@ See [`docs/architecture/`](docs/architecture/) for detailed diagrams.
 
 ```
 src/
-└── project_name/
+└── tcg_pregrading/
     ├── __init__.py
     ├── core/           # Core business logic
     ├── models/         # Data models / schemas
@@ -65,8 +65,8 @@ src/
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-cd YOUR_REPO
+git clone https://github.com/ninadk10/tcg-pregrading.git
+cd tcg-pregrading
 
 # Create virtual environment and install dependencies
 make install
@@ -96,7 +96,7 @@ cp .env.example .env
 ## Usage
 
 ```python
-from project_name import YourClass
+from tcg_pregrading import YourClass
 
 # Example usage
 obj = YourClass(config="value")
@@ -122,7 +122,7 @@ make clean        # Remove build artifacts
 
 ```
 .
-├── src/project_name/       # Source code
+├── src/tcg_pregrading/       # Source code
 ├── tests/
 │   ├── unit/               # Unit tests
 │   └── integration/        # Integration tests
@@ -158,10 +158,10 @@ pytest -k "test_name"  # Run specific test
 docker compose up
 
 # Production build
-docker build -f docker/Dockerfile.prod -t project_name .
+docker build -f docker/Dockerfile.prod -t tcg_pregrading .
 
 # Run container
-docker run --env-file .env project_name
+docker run --env-file .env tcg_pregrading
 ```
 
 ---

@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     # ── Application ───────────────────────────────────────────────────────────
     env: str = "development"
     log_level: str = "INFO"
-    project_name: str = "project_name"
+    tcg_pregrading: str = "tcg_pregrading"
 
     # ── Data paths ────────────────────────────────────────────────────────────
     data_dir: str = "data"

@@ -92,7 +92,7 @@ docker-down: ## Stop Docker services
 	docker compose down
 
 docker-prod: ## Build production Docker image
-	docker build -f docker/Dockerfile.prod -t project-name:latest .
+	docker build -f docker/Dockerfile.prod -t tcg-pregrading:latest .
 
 # ── Utilities ─────────────────────────────────────────────────────────────────
 clean: ## Remove build artifacts, caches, and compiled files
