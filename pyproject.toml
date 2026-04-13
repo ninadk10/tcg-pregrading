@@ -47,7 +47,7 @@ notebooks = [
     "seaborn>=0.13",
 ]
 docs = [
-    "mkdocs>=1.5",
+    "mkdocs>=1.6.1",
     "mkdocs-material>=9.0",
     "diagrams>=0.23",       # architecture diagrams as code
 ]
