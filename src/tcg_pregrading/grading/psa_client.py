@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from types import TracebackType
 from typing import Any
 
@@ -67,6 +68,7 @@ class PSAClient:
         """
         assert self._client is not None, "Use PSAClient as an async context manager"
 
+        cert_number = re.sub(r"\s+", "", cert_number)
         url = f"{self._base_url}/cert/GetByCertNumber/{cert_number}"
         headers = {"Authorization": f"Bearer {self._api_key}"}
 
@@ -78,7 +80,7 @@ class PSAClient:
                 return None
 
             if response.status_code == 429:
-                wait = 2**attempt
+                wait = 5 * (2**attempt)  # 5s, 10s, 20s
                 logger.warning(
                     "PSA rate limit hit, waiting %ds (attempt %d)", wait, attempt + 1
                 )
@@ -100,11 +102,8 @@ class PSAClient:
     ) -> PSACardDetail:
         """Map PSA API JSON to PSACardDetail."""
         cert = raw.get("PSACert", raw)  # some endpoints wrap, some don't
-        grade_str = cert.get("Grade", "0")
-        try:
-            grade = int(grade_str)
-        except (ValueError, TypeError):
-            grade = 0
+        grade_str = cert.get("CardGrade") or cert.get("Grade") or ""
+        grade = _parse_grade(grade_str)
 
         return PSACardDetail(
             cert_number=cert_number,
@@ -117,3 +116,13 @@ class PSAClient:
             is_qualifier=bool(cert.get("IsQualifier", False)),
             psa_raw=raw,
         )
+
+
+def _parse_grade(grade_str: str) -> int:
+    """Extract the numeric grade from a PSA grade description.
+
+    PSA returns strings like 'GEM MT 10', 'MINT 9', 'NM-MT 8', 'AUTH'.
+    Extracts the trailing integer; returns 0 for ungraded/authentic slabs.
+    """
+    match = re.search(r"(\d+)(?:\.\d+)?\s*$", grade_str.strip())
+    return int(match.group(1)) if match else 0

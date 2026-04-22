@@ -47,7 +47,7 @@ def sample_psa_raw() -> dict[str, Any]:
     return {
         "PSACert": {
             "CertNumber": "12345678",
-            "Grade": "10",
+            "CardGrade": "GEM MT 10",
             "GradeDescription": "GEM MT 10",
             "Subject": "Monkey D Luffy",
             "Year": "2023",

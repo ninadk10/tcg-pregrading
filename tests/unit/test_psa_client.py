@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, MagicMock
 import httpx
 import pytest
 
-from tcg_pregrading.grading.psa_client import PSAClient
+from tcg_pregrading.grading.psa_client import PSAClient, _parse_grade
 
 
 def _make_http_client(
@@ -110,13 +110,33 @@ def test_build_card_detail_handles_missing_grade() -> None:
     client._external_client = MagicMock()
     client._client = None
 
-    raw = {
-        "PSACert": {
-            "CertNumber": "x",
-            "Grade": None,
-            "GradeDescription": "",
-            "Subject": "test",
-        }
-    }
+    raw = {"PSACert": {"CertNumber": "x", "GradeDescription": "", "Subject": "test"}}
     detail = client._build_card_detail("x", raw)
     assert detail.grade == 0
+
+
+@pytest.mark.parametrize(
+    "grade_str,expected",
+    [
+        ("GEM MT 10", 10),
+        ("MINT 9", 9),
+        ("NM-MT 8", 8),
+        ("EX-MT 6", 6),
+        ("POOR 1", 1),
+        ("10", 10),
+        ("AUTH", 0),
+        ("", 0),
+    ],
+)
+def test_parse_grade(grade_str: str, expected: int) -> None:
+    assert _parse_grade(grade_str) == expected
+
+
+async def test_get_cert_removes_internal_whitespace() -> None:
+    http = _make_http_client(404)
+    async with PSAClient(http_client=http) as client:
+        result = await client.get_cert("14852416 3")
+    assert result is None
+    call_url = http.get.call_args[0][0]
+    assert " " not in call_url
+    assert call_url.endswith("/148524163")
