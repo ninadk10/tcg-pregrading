@@ -1,0 +1,12 @@
+# .gitignore
+
+# Environment variables - NEVER commit this
+.env
+
+# Cache files
+cache/
+
+# Python
+.venv/
+__pycache__/
+*.pyc

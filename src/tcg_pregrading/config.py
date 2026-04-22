@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -25,6 +25,13 @@ class Settings(BaseSettings):
     raw_data_dir: str = "data/raw"
     processed_data_dir: str = "data/processed"
     artifacts_dir: str = "artifacts"
+
+    # ── External API credentials ──────────────────────────────────────────────
+    anthropic_api_key: SecretStr | None = None
+    psa_api_key: SecretStr | None = None
+    psa_api_base_url: str = "https://api.psacard.com/publicapi"
+    app_id: SecretStr | None = None
+    cert_id: SecretStr | None = None
 
     @field_validator("log_level")
     @classmethod
